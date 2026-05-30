@@ -1,0 +1,80 @@
+VEDANT DHOKE
+Badlapur, Thane, Maharashtra, India
+Phone: +91 73870 80269
+Email: vedantdhoke311@gmail.com
+LinkedIn: linkedin.com/in/vedant-dhoke
+
+=========================================
+PROFESSIONAL SUMMARY
+=========================================
+Final-year AI & Data Science undergraduate student skilled in building RAG pipelines, 
+OCR-based document processing, and full-stack applications with Next.js and Flask. 
+Experienced in integrating LLMs, vector embeddings, and REST APIs into production-ready 
+systems — seeking a Software Engineering or AI/ML role.
+
+=========================================
+TECHNICAL SKILLS
+=========================================
+* Languages: Python, Java, C, SQL
+* Frameworks & Libraries: Next.js, React.js, Flask, Supabase
+* AI / ML: RAG (Retrieval-Augmented Generation), Vector Embeddings, LLM Integration, OCR, Document Intelligence
+* Tools & Platforms: Git, GitHub, Supabase, Burp Suite, Twilio
+* Concepts: REST API Design, Full-Stack Development, Anomaly Detection, Document Intelligence
+
+=========================================
+PROFESSIONAL EXPERIENCE
+=========================================
+AI Engineering Intern | Jan 2026 – Mar 2026
+Probox Infotech
+- Designed and deployed an AI-powered medical document processing system supporting 5+ 
+  structured report formats, reducing manual extraction effort.
+- Built an end-to-end RAG pipeline using vector embeddings and semantic retrieval to 
+  generate patient-specific report summaries, improving quality by ~15%.
+- Integrated OCR, document retrieval, and LLM inference modules into a unified Flask 
+  REST API for seamless processing of unstructured medical data.
+- Benchmarked multiple OCR and LLM configurations to identify optimal combinations 
+  balancing speed and accuracy for clinical document types.
+
+=========================================
+PROJECTS
+=========================================
+AI Internship Assistant | Mar 2026 – May 2026
+Tech Stack: Next.js, RAG, Supabase, Vector Embeddings
+- Aggregated 500+ internship listings from Internshala, LinkedIn, and Unstop into a 
+  unified Next.js dashboard with advanced filtering and personalized matching logic.
+- Implemented a RAG-based resume analysis module for automated skill-gap detection and 
+  tailored internship recommendations using vector embeddings.
+- Developed custom matching logic to rank and surface the most relevant opportunities 
+  based on user skills, preferences, and application history.
+
+Sentinel – AI Security Operations Center | Plutonium Hackathon | 28–29 Mar 2026
+Tech Stack: Python, Flask, Twilio, Burp Suite, Security Analytics
+- Built a real-time log-monitoring system processing 1,000+ security events with anomaly 
+  detection and multi-vector attack correlation.
+- Integrated IP intelligence enrichment and interactive security analytics dashboards for 
+  live threat visualization and triage.
+- Validated system robustness via controlled brute-force simulation (Burp Suite) and 
+  implemented Twilio-based SMS alerting for cyberattack notifications.
+
+=========================================
+CERTIFICATIONS
+=========================================
+* NPTEL – Programming in Java (IIT via NPTEL) | Jul 2024 – Nov 2024
+* Google AI & ML Virtual Internship (Eduskills Foundation) | Jul 2024 – Sep 2024
+
+=========================================
+EDUCATION
+=========================================
+B.E. – Artificial Intelligence & Data Science | 2023 – 2027 (Expected)
+Vasantdada Patil Pratishthan's College of Engineering, Mumbai University
+CGPA: 8.04 / 10 (up to Sem V)
+
+=========================================
+LEADERSHIP & ACTIVITIES
+=========================================
+* Treasurer – AISAC, Aurora Tech Fest & Plutonium Hackathon
+  Managed event budgeting, coordinated sponsorship outreach, and handled financial 
+  operations across multiple technical festivals.
+* Captain – College Volleyball Team
+  Led the team in inter-college tournaments, overseeing training schedules, match 
+  strategy, and team coordination.
