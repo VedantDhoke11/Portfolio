@@ -9,9 +9,10 @@
   --color-accent-blue: #3b82f6; /* blue-500 */
   
   --animate-grid-fade: grid-fade 8s ease-in-out infinite;
-  --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-pulse-slow: pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite;
   --animate-float: float 6s ease-in-out infinite;
   --animate-spin-slow: spin 25s linear infinite;
+  --animate-spotlight-drift: spotlight-drift 12s ease-in-out infinite;
   
   @keyframes grid-fade {
     0%, 100% { opacity: 0.1; }
@@ -20,6 +21,10 @@
   @keyframes float {
     0%, 100% { transform: translateY(0px); }
     50% { transform: translateY(-10px); }
+  }
+  @keyframes spotlight-drift {
+    0%, 100% { transform: translate(0px, 0px) scale(1); }
+    50% { transform: translate(30px, -20px) scale(1.1); }
   }
 }
 
@@ -37,9 +42,9 @@ body {
 
 /* Custom CSS utilities for glassmorphism and modern UI */
 .glass-panel {
-  background: rgba(10, 15, 30, 0.7);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: rgba(8, 12, 24, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
@@ -48,9 +53,9 @@ body {
 }
 
 .glass-panel-hover:hover {
-  background: rgba(15, 23, 42, 0.85);
-  border-color: rgba(16, 185, 129, 0.25); /* primary green border highlight */
-  box-shadow: 0 12px 30px -10px rgba(16, 185, 129, 0.12);
+  background: rgba(12, 18, 36, 0.85);
+  border-color: rgba(16, 185, 129, 0.3); /* primary green border highlight */
+  box-shadow: 0 16px 40px -10px rgba(16, 185, 129, 0.15);
   transform: translateY(-4px);
 }
 
@@ -73,11 +78,11 @@ body {
 }
 
 .radial-glow {
-  background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(16, 185, 129, 0.15) 0%, transparent 60%);
+  background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(16, 185, 129, 0.12) 0%, transparent 60%);
 }
 
 .grid-bg {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 

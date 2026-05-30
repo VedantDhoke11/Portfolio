@@ -59,8 +59,9 @@ export default function Footer() {
             Projects
           </button>
           <a 
-            href="/Vedant_Dhoke_Resume.txt" 
-            download="Vedant_Dhoke_Resume.txt"
+            href="https://drive.google.com/file/d/1AwCJMl_m9QpI1KaZqz-i5roIQ38o1Au3/view?usp=sharing"
+            target="_blank"
+            rel="noopener noreferrer"
             className="text-xs text-slate-400 hover:text-white transition-colors flex items-center gap-1 cursor-pointer"
           >
             <FileText className="w-3.5 h-3.5" />

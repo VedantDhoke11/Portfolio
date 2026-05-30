@@ -110,8 +110,9 @@ export default function Navbar() {
           {/* Call-to-action button */}
           <div className="hidden md:block">
             <a
-              href="/Vedant_Dhoke_Resume.txt"
-              download="Vedant_Dhoke_Resume.txt"
+              href="https://drive.google.com/file/d/1AwCJMl_m9QpI1KaZqz-i5roIQ38o1Au3/view?usp=sharing"
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold bg-emerald-500 hover:bg-emerald-600 text-slate-950 transition-all duration-300 shadow-md shadow-emerald-500/20 active:scale-95 cursor-pointer"
             >
               <FileText className="w-4.5 h-4.5" />
@@ -122,8 +123,9 @@ export default function Navbar() {
           {/* Mobile menu trigger */}
           <div className="flex md:hidden items-center gap-2">
             <a
-              href="/Vedant_Dhoke_Resume.txt"
-              download="Vedant_Dhoke_Resume.txt"
+              href="https://drive.google.com/file/d/1AwCJMl_m9QpI1KaZqz-i5roIQ38o1Au3/view?usp=sharing"
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-500 text-slate-950 hover:bg-emerald-600 transition-all cursor-pointer"
             >
               <FileText className="w-3.5 h-3.5" />

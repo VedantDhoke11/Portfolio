@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Github, Terminal, AlertCircle, ArrowUpRight, CheckCircle2 } from "lucide-react";
+import { Github, AlertCircle, ArrowUpRight, CheckCircle2 } from "lucide-react";
 
 interface Project {
   id: string;
@@ -116,7 +116,7 @@ export default function Projects() {
                 className="group grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative"
               >
                 {/* Visual Dashboard Mockup Card */}
-                <div className="lg:col-span-6 w-full h-[320px] rounded-2xl glass-panel border border-white/5 overflow-hidden flex flex-col shadow-2xl relative group-hover:border-emerald-500/20 order-2 lg:order-1 transition-all duration-300">
+                <div className="lg:col-span-6 w-full h-[340px] rounded-2xl glass-panel border border-white/5 overflow-hidden flex flex-col shadow-2xl relative group-hover:border-emerald-500/20 order-2 lg:order-1 transition-all duration-300">
                   
                   {/* Interactive Cursor Spotlight overlay */}
                   <div className="absolute inset-0 radial-glow opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none z-0" />
@@ -138,53 +138,75 @@ export default function Projects() {
                   <div className="flex-1 p-5 bg-slate-950/60 font-mono text-xs overflow-y-auto space-y-4 select-none relative z-10">
                     {p.mockType === "internship" ? (
                       /* Internship Assistant Mock Dashboard */
-                      <div className="space-y-3.5">
-                        <div className="flex justify-between items-center bg-white/5 border border-white/10 rounded-lg p-2.5">
-                          <span className="text-[11px] text-slate-400">Aggregated Listings</span>
-                          <span className="text-sm font-bold text-emerald-400">542 Opportunities</span>
-                        </div>
-                        <div className="space-y-2">
-                          <div className="text-[10px] text-slate-500 font-bold uppercase tracking-wider">Matched Results for Resume.pdf</div>
-                          <div className="border border-emerald-500/20 bg-emerald-500/5 rounded-lg p-2.5 space-y-1.5">
-                            <div className="flex justify-between items-center">
-                              <span className="text-white text-[11px] font-bold">Probox AI Developer</span>
-                              <span className="px-2 py-0.5 rounded text-[8px] bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">94% Match</span>
-                            </div>
-                            <div className="text-[10px] text-slate-400 line-clamp-1">Requirements: Next.js, LLMs, API integration</div>
+                      <div className="space-y-4">
+                        {/* Upper Stat widgets */}
+                        <div className="grid grid-cols-2 gap-3">
+                          <div className="bg-white/5 border border-white/10 rounded-xl p-3 flex flex-col justify-between">
+                            <span className="text-[10px] text-slate-500 uppercase tracking-wider">Aggregated Opportunities</span>
+                            <span className="text-base font-bold text-emerald-400 mt-1">542 Listings</span>
                           </div>
-                          <div className="border border-white/5 bg-white/5 rounded-lg p-2.5 space-y-1.5">
+                          <div className="bg-white/5 border border-white/10 rounded-xl p-3 flex flex-col justify-between">
+                            <span className="text-[10px] text-slate-500 uppercase tracking-wider">User Match Ratio</span>
+                            <span className="text-base font-bold text-violet-400 mt-1">94% Score</span>
+                          </div>
+                        </div>
+
+                        {/* Resume Scan Simulation */}
+                        <div className="space-y-2">
+                          <div className="text-[10px] text-slate-500 font-bold uppercase tracking-wider">Active Analysis Pipeline</div>
+                          <div className="border border-emerald-500/20 bg-emerald-500/5 rounded-xl p-3 space-y-2">
                             <div className="flex justify-between items-center">
-                              <span className="text-white text-[11px]">Vercel Frontend Intern</span>
-                              <span className="px-2 py-0.5 rounded text-[8px] bg-indigo-500/20 text-indigo-300">89% Match</span>
+                              <span className="text-white text-[11px] font-bold">Resume_Vedant.pdf</span>
+                              <span className="px-2 py-0.5 rounded text-[8px] bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Scan Success</span>
                             </div>
+                            {/* Horizontal matching meter */}
+                            <div className="space-y-1">
+                              <div className="flex justify-between text-[9px] text-slate-400">
+                                <span>Embedding Match</span>
+                                <span>94.2%</span>
+                              </div>
+                              <div className="w-full bg-slate-900 rounded-full h-1.5 overflow-hidden">
+                                <div className="bg-emerald-500 h-full rounded-full" style={{ width: "94.2%" }} />
+                              </div>
+                            </div>
+                            <div className="text-[10px] text-slate-400 line-clamp-1">Skill Gap: 0 detected. Suggesting AI Engineer positions.</div>
                           </div>
                         </div>
                       </div>
                     ) : (
                       /* Sentinel SOC Dashboard */
                       <div className="space-y-3">
+                        {/* Status bar */}
                         <div className="flex items-center justify-between border-b border-white/5 pb-2">
                           <div className="flex items-center gap-1.5">
                             <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-300">System Logs Active</span>
+                            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-300">Live Traffic Socket Connect</span>
                           </div>
-                          <span className="text-[10px] text-slate-500">1024 Events/Sec</span>
+                          <span className="text-[10px] text-slate-500">1,024 Events/Sec</span>
                         </div>
-                        <div className="space-y-1.5">
-                          <div className="p-2 rounded bg-red-500/10 border border-red-500/20 flex items-start gap-2">
-                            <AlertCircle className="w-3.5 h-3.5 text-red-400 shrink-0 mt-0.5" />
-                            <div className="text-[10px] space-y-0.5 text-red-200">
-                              <div className="font-bold flex items-center justify-between">
-                                <span>CRITICAL: Brute-Force Alert</span>
-                                <span>22:25:01</span>
-                              </div>
-                              <div>IP: 192.168.1.104 | Twilio Alert Triggered</div>
-                            </div>
+
+                        {/* System Log Terminal Output */}
+                        <div className="space-y-1.5 leading-relaxed text-[10px]">
+                          <div className="flex gap-2">
+                            <span className="text-violet-400 font-bold">INFO:</span>
+                            <span className="text-slate-400">Socket.io channel created. Syncing event loops...</span>
                           </div>
-                          <div className="p-2 rounded bg-slate-900/60 border border-white/5 flex items-start gap-2">
-                            <Terminal className="w-3.5 h-3.5 text-indigo-400 shrink-0 mt-0.5" />
-                            <div className="text-[10px] text-slate-400">
-                              <span>INFO: IP Correlation analyzed. 992 alerts normal.</span>
+                          <div className="flex gap-2">
+                            <span className="text-emerald-400 font-bold">OK:</span>
+                            <span className="text-slate-400">Twilio gateway response verified [SMS active]</span>
+                          </div>
+                          
+                          {/* Highlighted Cyber Intrusion Warning box */}
+                          <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/25 flex items-start gap-2.5 mt-2">
+                            <AlertCircle className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
+                            <div className="space-y-1 text-red-200">
+                              <div className="font-bold flex items-center justify-between gap-4">
+                                <span>CORRELATION ALERT: Brute-Force IP</span>
+                                <span>22:51:04</span>
+                              </div>
+                              <div className="text-slate-400 font-mono text-[9px]">
+                                Attacker: <span className="text-red-400 font-bold">192.168.1.104</span> | Vector: Login Bypass | SMS Dispatched
+                              </div>
                             </div>
                           </div>
                         </div>
