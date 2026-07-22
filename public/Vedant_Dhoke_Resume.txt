@@ -56,6 +56,15 @@ Tech Stack: Python, Flask, Twilio, Burp Suite, Security Analytics
 - Validated system robustness via controlled brute-force simulation (Burp Suite) and 
   implemented Twilio-based SMS alerting for cyberattack notifications.
 
+Friends Sports Academy Management App | Freelance Project | May 2026 – Jul 2026
+Tech Stack: React (Mobile-first), Supabase, PostgreSQL, WhatsApp API, Recharts
+- Designed and built a mobile-first administrative web app for academy staff to manage active 
+  student rosters, schedule training sessions/batches, and track daily attendance.
+- Integrated a custom WhatsApp message gateway to automate outstanding fee reminders 
+  directly to parents, improving billing transparency.
+- Developed interactive financial reporting dashboards and a category-based expense 
+  registry for robust operational and facility budgeting.
+
 =========================================
 CERTIFICATIONS
 =========================================

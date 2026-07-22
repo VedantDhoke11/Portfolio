@@ -1,19 +1,19 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Github, AlertCircle, ArrowUpRight, CheckCircle2 } from "lucide-react";
+import { Github, AlertCircle, ArrowUpRight, CheckCircle2, ChevronLeft, ChevronRight, ZoomIn } from "lucide-react";
 
 interface Project {
   id: string;
   title: string;
-  category: "ai" | "security" | "all";
+  category: "ai" | "security" | "freelance" | "all";
   tech: string[];
   description: string;
   highlights: string[];
-  githubUrl: string;
+  githubUrl?: string;
   demoUrl?: string;
-  mockType: "internship" | "sentinel";
+  mockType: "internship" | "sentinel" | "sports-academy";
 }
 
 const PROJECTS: Project[] = [
@@ -45,14 +45,227 @@ const PROJECTS: Project[] = [
       "Interactive threat analytics and network IP triage dashboard.",
       "Validated against brute-force simulated attacks using Burp Suite."
     ],
-    githubUrl: "https://github.com/VedantDhoke11",
-    demoUrl: "https://github.com/VedantDhoke11",
     mockType: "sentinel"
+  },
+  {
+    id: "sports-academy",
+    title: "Friends Sports Academy Management App",
+    category: "freelance",
+    tech: ["React (Mobile-first)", "Supabase", "PostgreSQL", "WhatsApp Gateway", "Recharts", "Tailwind CSS"],
+    description: "A mobile-first administrative platform built for Friends Sports Academy to streamline operations, manage student rosters, orchestrate training schedules, and track financial metrics.",
+    highlights: [
+      "Designed a responsive mobile-first administrative portal with role-based logins and light/dark theme toggles.",
+      "Built student and batch directories supporting real-time search, multi-sport categorizations, and enrollment tracking.",
+      "Engineered a customized WhatsApp notification gateway to dispatch automated pending-fee reminders directly to parents.",
+      "Integrated comprehensive analytical dashboards for tracking monthly P&L summaries and 30-day attendance trends."
+    ],
+    mockType: "sports-academy"
   }
 ];
 
+const SPORTS_ACADEMY_SCREENSHOTS = [
+  { src: "/screenshots/sports-academy-2.jpg", title: "Admin Dashboard Overview" },
+  { src: "/screenshots/sports-academy-6.jpg", title: "Academy Hub Control Center" },
+  { src: "/screenshots/sports-academy-3.jpg", title: "Student Roster Directory" },
+  { src: "/screenshots/sports-academy-5.jpg", title: "Batch & Coach Schedules" },
+  { src: "/screenshots/sports-academy-9.jpg", title: "WhatsApp Automated Reminders" },
+  { src: "/screenshots/sports-academy-10.jpg", title: "Financial Analytics P&L" },
+  { src: "/screenshots/sports-academy-11.jpg", title: "Attendance Trends & Analytics" },
+  { src: "/screenshots/sports-academy-12.jpg", title: "Expense Registry & Logs" },
+  { src: "/screenshots/sports-academy-7.jpg", title: "Settings - Light Mode Theme" },
+  { src: "/screenshots/sports-academy-8.jpg", title: "Settings - Dark Mode Theme" },
+  { src: "/screenshots/sports-academy-1.jpg", title: "Portal Login Screen" }
+];
+
+function ScreenshotCarousel() {
+  const [currentIdx, setCurrentIdx] = useState(0);
+  const [isZoomed, setIsZoomed] = useState(false);
+
+  const nextSlide = (e?: React.MouseEvent) => {
+    if (e) e.stopPropagation();
+    setCurrentIdx((prev) => (prev + 1) % SPORTS_ACADEMY_SCREENSHOTS.length);
+  };
+
+  const prevSlide = (e?: React.MouseEvent) => {
+    if (e) e.stopPropagation();
+    setCurrentIdx((prev) => (prev - 1 + SPORTS_ACADEMY_SCREENSHOTS.length) % SPORTS_ACADEMY_SCREENSHOTS.length);
+  };
+
+  // Keyboard navigation when zoomed
+  useEffect(() => {
+    if (!isZoomed) return;
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "ArrowRight") {
+        nextSlide();
+      } else if (e.key === "ArrowLeft") {
+        prevSlide();
+      } else if (e.key === "Escape") {
+        setIsZoomed(false);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isZoomed]);
+
+  const active = SPORTS_ACADEMY_SCREENSHOTS[currentIdx];
+
+  return (
+    <div className="w-full h-full flex flex-col items-center justify-between p-3 relative bg-slate-950/60 overflow-hidden select-none">
+      {/* Device Frame (clickable to zoom) */}
+      <div 
+        onClick={() => setIsZoomed(true)}
+        className="w-[210px] h-[420px] border-[8px] border-slate-800 rounded-[32px] bg-black overflow-hidden relative shadow-2xl flex flex-col shrink-0 mt-1 cursor-zoom-in group/phone hover:border-emerald-500/30 transition-colors duration-300"
+      >
+        {/* Notch */}
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-16 h-3 bg-slate-800 rounded-b-md z-20 flex items-center justify-center">
+          <div className="w-2.5 h-0.5 bg-black rounded-full" />
+        </div>
+        
+        {/* Hover zoom overlay */}
+        <div className="absolute inset-0 bg-slate-950/40 opacity-0 group-hover/phone:opacity-100 transition-opacity duration-300 z-10 flex flex-col items-center justify-center gap-1 text-white font-sans">
+          <ZoomIn className="w-6 h-6 text-emerald-400 drop-shadow-md animate-pulse" />
+          <span className="text-[10px] font-semibold uppercase tracking-wider text-emerald-300 drop-shadow-md">Click to Expand</span>
+        </div>
+
+        {/* Image display */}
+        <div className="flex-1 relative w-full h-full bg-slate-950 overflow-hidden">
+          <AnimatePresence mode="wait">
+            <motion.img
+              key={currentIdx}
+              src={active.src}
+              alt={active.title}
+              initial={{ opacity: 0, x: 30 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -30 }}
+              transition={{ duration: 0.25 }}
+              className="w-full h-full object-cover"
+            />
+          </AnimatePresence>
+        </div>
+
+        {/* Screen Title overlay inside phone */}
+        <div className="absolute bottom-2 left-2 right-2 px-1.5 py-0.5 bg-slate-950/90 backdrop-blur-xs border border-white/5 rounded text-[9px] font-mono text-emerald-400 text-center truncate z-20">
+          {active.title}
+        </div>
+      </div>
+
+      {/* Control Buttons */}
+      <div className="absolute inset-x-2 top-1/2 -translate-y-1/2 flex justify-between pointer-events-none z-30">
+        <button
+          onClick={prevSlide}
+          className="w-8 h-8 rounded-full bg-slate-900/90 hover:bg-slate-800 text-white flex items-center justify-center border border-white/10 pointer-events-auto transition-all cursor-pointer shadow-md active:scale-95"
+        >
+          <ChevronLeft className="w-4 h-4" />
+        </button>
+        <button
+          onClick={nextSlide}
+          className="w-8 h-8 rounded-full bg-slate-900/90 hover:bg-slate-800 text-white flex items-center justify-center border border-white/10 pointer-events-auto transition-all cursor-pointer shadow-md active:scale-95"
+        >
+          <ChevronRight className="w-4 h-4" />
+        </button>
+      </div>
+
+      {/* Dots Indicator */}
+      <div className="flex gap-1 justify-center mt-1 z-30 max-w-full flex-wrap px-4">
+        {SPORTS_ACADEMY_SCREENSHOTS.map((_, idx) => (
+          <button
+            key={idx}
+            onClick={(e) => {
+              e.stopPropagation();
+              setCurrentIdx(idx);
+            }}
+            className={`w-1 h-1 rounded-full transition-all cursor-pointer ${
+              idx === currentIdx ? "bg-emerald-400 w-2.5" : "bg-white/15 hover:bg-white/30"
+            }`}
+          />
+        ))}
+      </div>
+
+      {/* Lightbox / Zoom Modal */}
+      <AnimatePresence>
+        {isZoomed && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 bg-slate-950/90 backdrop-blur-md z-[999] flex flex-col items-center justify-center p-4"
+            onClick={() => setIsZoomed(false)}
+          >
+            {/* Modal Content Wrapper */}
+            <motion.div
+              initial={{ scale: 0.9, y: 20 }}
+              animate={{ scale: 1, y: 0 }}
+              exit={{ scale: 0.9, y: 20 }}
+              transition={{ type: "spring", damping: 25, stiffness: 300 }}
+              className="relative max-w-full max-h-[85vh] flex flex-col items-center justify-center gap-4 px-12"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* Expanded Mockup Frame */}
+              <div className="w-[280px] xs:w-[320px] h-[560px] xs:h-[640px] border-[8px] border-slate-800 rounded-[36px] bg-black overflow-hidden relative shadow-2xl flex flex-col shrink-0">
+                {/* Notch */}
+                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-20 h-4 bg-slate-800 rounded-b-xl z-20 flex items-center justify-center">
+                  <div className="w-3 h-1 bg-black rounded-full" />
+                </div>
+                
+                {/* Full Image with Key for Slide change updates */}
+                <div className="flex-1 relative w-full h-full bg-slate-950 overflow-y-auto">
+                  <AnimatePresence mode="wait">
+                    <motion.img
+                      key={currentIdx}
+                      src={active.src}
+                      alt={active.title}
+                      initial={{ opacity: 0, scale: 0.95 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, scale: 0.95 }}
+                      transition={{ duration: 0.2 }}
+                      className="w-full h-auto object-contain"
+                    />
+                  </AnimatePresence>
+                </div>
+
+                {/* Screen Title overlay inside phone */}
+                <div className="absolute bottom-2 left-2 right-2 px-3 py-1 bg-slate-950/95 backdrop-blur-xs border border-white/10 rounded-lg text-xs font-mono text-emerald-400 text-center truncate z-20">
+                  {active.title}
+                </div>
+              </div>
+
+              {/* Modal Navigation Buttons (outside phone frame) */}
+              <div className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 xs:-translate-x-8 z-50">
+                <button
+                  onClick={prevSlide}
+                  className="w-10 h-10 rounded-full bg-slate-900 hover:bg-slate-800 text-white flex items-center justify-center border border-white/10 cursor-pointer shadow-lg hover:border-emerald-500/30 transition-all active:scale-95"
+                >
+                  <ChevronLeft className="w-6 h-6" />
+                </button>
+              </div>
+              <div className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 xs:translate-x-8 z-50">
+                <button
+                  onClick={nextSlide}
+                  className="w-10 h-10 rounded-full bg-slate-900 hover:bg-slate-800 text-white flex items-center justify-center border border-white/10 cursor-pointer shadow-lg hover:border-emerald-500/30 transition-all active:scale-95"
+                >
+                  <ChevronRight className="w-6 h-6" />
+                </button>
+              </div>
+              
+              {/* Close indicator/control outside modal */}
+              <button
+                onClick={() => setIsZoomed(false)}
+                className="px-5 py-2.5 bg-emerald-500 hover:bg-emerald-600 text-slate-950 rounded-xl text-xs font-bold cursor-pointer transition-all active:scale-95 shadow-lg shadow-emerald-500/10"
+              >
+                Close Preview
+              </button>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
 export default function Projects() {
-  const [filter, setFilter] = useState<"all" | "ai" | "security">("all");
+  const [filter, setFilter] = useState<"all" | "ai" | "security" | "freelance">("all");
 
   const filteredProjects = PROJECTS.filter(
     (p) => filter === "all" || p.category === filter
@@ -86,7 +299,7 @@ export default function Projects() {
 
           {/* Filtering Tabs */}
           <div className="flex items-center gap-1.5 p-1 glass-panel rounded-full border border-white/5 shrink-0 self-start md:self-auto">
-            {(["all", "ai", "security"] as const).map((cat) => (
+            {(["all", "ai", "security", "freelance"] as const).map((cat) => (
               <button
                 key={cat}
                 onClick={() => setFilter(cat)}
@@ -96,7 +309,7 @@ export default function Projects() {
                     : "text-slate-400 hover:text-white"
                 }`}
               >
-                {cat === "all" ? "All Work" : cat === "ai" ? "AI / RAG" : "Security / Flask"}
+                {cat === "all" ? "All Work" : cat === "ai" ? "AI / RAG" : cat === "security" ? "Security / Flask" : "Freelance Work"}
               </button>
             ))}
           </div>
@@ -116,7 +329,7 @@ export default function Projects() {
                 className="group grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative"
               >
                 {/* Visual Dashboard Mockup Card */}
-                <div className="lg:col-span-6 w-full h-[340px] rounded-2xl glass-panel border border-white/5 overflow-hidden flex flex-col shadow-2xl relative group-hover:border-emerald-500/20 order-2 lg:order-1 transition-all duration-300">
+                <div className={`lg:col-span-6 w-full ${p.mockType === "sports-academy" ? "h-[520px]" : "h-[340px]"} rounded-2xl glass-panel border border-white/5 overflow-hidden flex flex-col shadow-2xl relative group-hover:border-emerald-500/20 order-2 lg:order-1 transition-all duration-300`}>
                   
                   {/* Interactive Cursor Spotlight overlay */}
                   <div className="absolute inset-0 radial-glow opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none z-0" />
@@ -129,16 +342,16 @@ export default function Projects() {
                       <div className="w-2.5 h-2.5 rounded-full bg-green-500/60" />
                     </div>
                     <div className="text-[10px] text-slate-500 font-mono select-none px-4 py-0.5 rounded bg-white/5 max-w-[200px] truncate">
-                      {p.mockType === "internship" ? "internship-assistant.vedant.dev" : "sentinel-soc.local:5000"}
+                      {p.mockType === "internship" ? "internship-assistant.vedant.dev" : p.mockType === "sentinel" ? "sentinel-soc.local:5000" : "academy.friends-sports.in"}
                     </div>
                     <div className="w-8" />
                   </div>
 
                   {/* Render Visual Dashboards for Projects */}
-                  <div className="flex-1 p-5 bg-slate-950/60 font-mono text-xs overflow-y-auto space-y-4 select-none relative z-10">
+                  <div className="flex-1 bg-slate-950/60 font-mono text-xs overflow-hidden select-none relative z-10 flex flex-col h-full animate-fade-in">
                     {p.mockType === "internship" ? (
                       /* Internship Assistant Mock Dashboard */
-                      <div className="space-y-4">
+                      <div className="space-y-4 p-5 overflow-y-auto flex-1">
                         {/* Upper Stat widgets */}
                         <div className="grid grid-cols-2 gap-3">
                           <div className="bg-white/5 border border-white/10 rounded-xl p-3 flex flex-col justify-between">
@@ -173,13 +386,13 @@ export default function Projects() {
                           </div>
                         </div>
                       </div>
-                    ) : (
+                    ) : p.mockType === "sentinel" ? (
                       /* Sentinel SOC Dashboard */
-                      <div className="space-y-3">
+                      <div className="space-y-3 p-5 overflow-y-auto flex-1">
                         {/* Status bar */}
                         <div className="flex items-center justify-between border-b border-white/5 pb-2">
                           <div className="flex items-center gap-1.5">
-                            <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                            <div className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
                             <span className="text-[10px] font-bold uppercase tracking-wider text-slate-300">Live Traffic Socket Connect</span>
                           </div>
                           <span className="text-[10px] text-slate-500">1,024 Events/Sec</span>
@@ -210,6 +423,11 @@ export default function Projects() {
                             </div>
                           </div>
                         </div>
+                      </div>
+                    ) : (
+                      /* Sports Academy App Carousel */
+                      <div className="flex-1 overflow-hidden relative flex flex-col h-full bg-slate-950/20">
+                        <ScreenshotCarousel />
                       </div>
                     )}
                   </div>
@@ -251,15 +469,17 @@ export default function Projects() {
 
                   {/* Links */}
                   <div className="flex gap-4">
-                    <a
-                      href={p.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold bg-white/5 hover:bg-white/10 text-white border border-white/10 transition-all duration-300 cursor-pointer select-none"
-                    >
-                      <Github className="w-4 h-4" />
-                      GitHub Repo
-                    </a>
+                    {p.githubUrl && (
+                      <a
+                        href={p.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold bg-white/5 hover:bg-white/10 text-white border border-white/10 transition-all duration-300 cursor-pointer select-none"
+                      >
+                        <Github className="w-4 h-4" />
+                        GitHub Repo
+                      </a>
+                    )}
                     {p.demoUrl && (
                       <a
                         href={p.demoUrl}
