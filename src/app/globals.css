@@ -1,107 +1,116 @@
 @import "tailwindcss";
 
+/*
+  Design tokens.
+  One continuous soft cream surface, graph paper in the hero.
+  Burnt-orange accent, marker yellow for emphasis.
+  Type: Bricolage Grotesque for display, Inter for text, Geist Mono for metadata.
+*/
 @theme {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  
-  --color-primary: #10b981; /* emerald-500 */
-  --color-accent-violet: #8b5cf6; /* violet-500 */
-  --color-accent-blue: #3b82f6; /* blue-500 */
-  
-  --animate-grid-fade: grid-fade 8s ease-in-out infinite;
-  --animate-pulse-slow: pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-  --animate-float: float 6s ease-in-out infinite;
-  --animate-spin-slow: spin 25s linear infinite;
-  --animate-spotlight-drift: spotlight-drift 12s ease-in-out infinite;
-  
-  @keyframes grid-fade {
-    0%, 100% { opacity: 0.1; }
-    50% { opacity: 0.25; }
-  }
-  @keyframes float {
-    0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-10px); }
-  }
-  @keyframes spotlight-drift {
-    0%, 100% { transform: translate(0px, 0px) scale(1); }
-    50% { transform: translate(30px, -20px) scale(1.1); }
-  }
+  --color-paper: #f4efe6;
+  --color-paper-2: #ebe4d7;
+  --color-surface: #fbf8f2;
+  --color-grid: #e7dfd0;
+  --color-ink: #1a1714;
+  --color-ink-2: #4a443d;
+  --color-ink-3: #736b61;
+  --color-line: #ddd4c4;
+  --color-line-strong: #c0b5a3;
+  --color-accent: #e2531d;
+  --color-accent-ink: #b5400f;
+  --color-marker: #f2cf5b;
+  --color-sun: #f0b43c;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", monospace;
+  --font-display: var(--font-bricolage), var(--font-inter), ui-sans-serif, sans-serif;
 }
 
 :root {
-  --background: #030712; /* Dark slate-950 */
-  --foreground: #f9fafb; /* Off-white */
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
-  overflow-x: hidden;
-}
-
-/* Custom CSS utilities for glassmorphism and modern UI */
-.glass-panel {
-  background: rgba(8, 12, 24, 0.7);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.05);
-}
-
-.glass-panel-hover {
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.glass-panel-hover:hover {
-  background: rgba(12, 18, 36, 0.85);
-  border-color: rgba(16, 185, 129, 0.3); /* primary green border highlight */
-  box-shadow: 0 16px 40px -10px rgba(16, 185, 129, 0.15);
-  transform: translateY(-4px);
-}
-
-.text-gradient-primary {
-  background: linear-gradient(135deg, #ffffff 40%, #e2e8f0 70%, #10b981 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.text-gradient-accent {
-  background: linear-gradient(135deg, #a7f3d0 0%, #10b981 50%, #3b82f6 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.text-gradient-title {
-  background: linear-gradient(to right, #ffffff, #94a3b8);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.radial-glow {
-  background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(16, 185, 129, 0.12) 0%, transparent 60%);
-}
-
-.grid-bg {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-  background-size: 24px 24px;
+  color-scheme: light;
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 80px;
 }
 
-/* Custom Scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
-::-webkit-scrollbar-track {
-  background: #030712;
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
-::-webkit-scrollbar-thumb {
-  background: #111827;
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  border-radius: 9999px;
+
+::selection {
+  background: var(--color-marker);
+  color: #1a1714;
 }
-::-webkit-scrollbar-thumb:hover {
-  background: #1f2937;
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Graph paper, fading out towards the bottom of the block */
+.graph-paper {
+  background-image:
+    linear-gradient(var(--color-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
+  background-size: 28px 28px;
+  background-position: -1px -1px;
+}
+.graph-fade {
+  mask-image: linear-gradient(to bottom, black 55%, transparent);
+}
+
+/* Highlighter stroke behind a phrase */
+.marker {
+  background: linear-gradient(transparent 58%, var(--color-marker) 58%, var(--color-marker) 94%, transparent 94%);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  padding: 0 0.06em;
+  margin: 0 -0.06em;
+}
+
+/* Strip of tape holding the photo print */
+.tape {
+  position: absolute;
+  width: 92px;
+  height: 26px;
+  background: rgb(240 226 180 / 0.78);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
+  backdrop-filter: blur(1px);
+}
+
+/* Scroll reveal: only active after Reveal.tsx has run, and never with reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal] {
+    transition:
+      opacity 700ms ease,
+      transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  html.reveal-ready [data-reveal]:not(.is-visible) {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+dialog::backdrop {
+  background: rgb(26 23 20 / 0.9);
 }

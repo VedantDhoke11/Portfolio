@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Bricolage_Grotesque, Geist_Mono, Inter } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
 });
 
@@ -12,37 +12,49 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-bricolage",
+  subsets: ["latin"],
+});
+
+const description =
+  "Vedant Dhoke is a final-year AI & Data Science engineering student who builds applied AI systems: document processing, retrieval pipelines, and the Flask, Next.js and Flutter apps around them.";
+
 export const metadata: Metadata = {
-  title: "Vedant Dhoke | AI Engineer & Software Engineer",
-  description: "Personal portfolio of Vedant Dhoke, a final-year AI & Data Science student specializing in RAG pipelines, OCR systems, and full-stack Next.js and Flask development.",
+  metadataBase: new URL("https://portfolio-rho-five-lme4abo9wx.vercel.app"),
+  title: "Vedant Dhoke · AI & Software Engineering",
+  description,
   keywords: [
     "Vedant Dhoke",
     "AI Engineer",
-    "Software Engineer",
+    "Software Developer",
     "RAG",
-    "Vector Embeddings",
     "OCR",
-    "Flask REST API",
-    "Next.js Portfolio",
-    "Mumbai University"
+    "Flask",
+    "Next.js",
+    "Flutter",
+    "Supabase",
   ],
   authors: [{ name: "Vedant Dhoke" }],
   openGraph: {
-    title: "Vedant Dhoke | AI Engineer & Software Engineer",
-    description: "Building intelligent, high-performance applications leveraging RAG, OCR, and modern full-stack web architectures.",
-    url: "https://vedantdhoke.dev",
-    siteName: "Vedant Dhoke Portfolio",
-    locale: "en_US",
+    title: "Vedant Dhoke · AI & Software Engineering",
+    description,
+    siteName: "Vedant Dhoke",
+    locale: "en_IN",
     type: "website",
   },
   twitter: {
-    card: "summary_large_image",
-    title: "Vedant Dhoke | AI & Software Engineer",
-    description: "Building intelligent, high-performance applications leveraging RAG, OCR, and modern full-stack web architectures.",
+    card: "summary",
+    title: "Vedant Dhoke · AI & Software Engineering",
+    description,
   },
   icons: {
     icon: "/favicon.ico",
   },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#f4efe6",
 };
 
 export default function RootLayout({
@@ -51,12 +63,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
-      </body>
+    // Font variables go on <html> so the theme tokens defined on :root can resolve them.
+    <html lang="en" className={`${inter.variable} ${geistMono.variable} ${bricolage.variable}`}>
+      <body>{children}</body>
     </html>
   );
 }

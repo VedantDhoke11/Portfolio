@@ -1,46 +1,33 @@
-import Navbar from "@/components/sections/Navbar";
-import Hero from "@/components/sections/Hero";
-import About from "@/components/sections/About";
-import Experience from "@/components/sections/Experience";
-import Projects from "@/components/sections/Projects";
-import Skills from "@/components/sections/Skills";
-import CertificationsEducation from "@/components/sections/CertificationsEducation";
-import Leadership from "@/components/sections/Leadership";
-import Contact from "@/components/sections/Contact";
-import Footer from "@/components/sections/Footer";
+import Navbar from "@/components/Navbar";
+import Hero from "@/components/Hero";
+import About from "@/components/About";
+import Experience from "@/components/Experience";
+import Projects from "@/components/Projects";
+import Skills from "@/components/Skills";
+import Contact from "@/components/Contact";
+import Footer from "@/components/Footer";
+import Reveal from "@/components/Reveal";
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-slate-950 text-slate-100 selection:bg-emerald-500/30 selection:text-emerald-300">
-      {/* Navigation Header */}
+    <>
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:bg-ink focus:text-paper focus:px-3 focus:py-2 focus:rounded-md"
+      >
+        Skip to content
+      </a>
       <Navbar />
-
-      {/* Hero Section */}
-      <Hero />
-
-      {/* About Me Section */}
-      <About />
-
-      {/* Interactive Experience Timeline */}
-      <Experience />
-
-      {/* Featured Projects with Dashboard CSS Mockups */}
-      <Projects />
-
-      {/* Technical Skills Categorized Grid */}
-      <Skills />
-
-      {/* Education & Certifications Layout */}
-      <CertificationsEducation />
-
-      {/* Extracurricular Leadership & Activities */}
-      <Leadership />
-
-      {/* Recruiter-friendly Contact Form */}
-      <Contact />
-
-      {/* Bottom Footer Section */}
+      <main id="main">
+        <Hero />
+        <About />
+        <Experience />
+        <Projects />
+        <Skills />
+        <Contact />
+      </main>
       <Footer />
-    </main>
+      <Reveal />
+    </>
   );
 }
